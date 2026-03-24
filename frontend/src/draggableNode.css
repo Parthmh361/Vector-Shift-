@@ -1,0 +1,115 @@
+/* draggableNode.css
+   Card visual language mirrors the vs-node cards:
+   white bg, 12px radius, subtle shadow, accent icon dot.
+*/
+
+.dn-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.07);
+
+  cursor: grab;
+  user-select: none;
+  position: relative;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+/* Left accent stripe — mirrors node selected state */
+.dn-card::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--dn-accent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.dn-card:hover {
+  border-color: var(--dn-accent);
+  box-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.10),
+    0 0 0 1px var(--dn-accent);
+  transform: translateY(-1px);
+}
+
+.dn-card:hover::before {
+  opacity: 1;
+}
+
+.dn-card:active {
+  cursor: grabbing;
+  transform: translateY(0) scale(0.98);
+  opacity: 0.8;
+}
+
+/* ── Icon ── identical shape to .vs-node-type-icon ───────── */
+.dn-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--dn-accent-soft);
+  color: var(--dn-accent);
+  border: 1px solid color-mix(in srgb, var(--dn-accent) 25%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* ── Text ────────────────────────────────────────────────── */
+.dn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.dn-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.dn-desc {
+  font-size: 11px;
+  color: #9ca3af;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* ── Drag grip ───────────────────────────────────────────── */
+.dn-grip {
+  font-size: 12px;
+  color: #d1d5db;
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+  line-height: 1;
+}
+
+.dn-card:hover .dn-grip {
+  opacity: 1;
+}

@@ -1,0 +1,326 @@
+.vs-node {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+  min-width: 270px;
+  overflow: visible;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.vs-node:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 8px 14px -5px rgba(0, 0, 0, 0.12);
+}
+
+.vs-node-selected {
+  border-color: var(--vs-accent);
+  box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.2), 0 0 0 1px var(--vs-accent);
+}
+
+.react-flow__node.selected .vs-node,
+.react-flow__node:focus-within .vs-node,
+.vs-node:focus-within {
+  border-color: var(--vs-accent);
+  box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.2), 0 0 0 1px var(--vs-accent);
+}
+
+.vs-node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.vs-node-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vs-node-type-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vs-accent-soft);
+  color: var(--vs-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vs-node-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.vs-node-settings {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #6b7280;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.vs-node-settings-dot {
+  font-weight: 600;
+}
+
+.vs-node-settings:hover {
+  border-color: #c7d2fe;
+  color: var(--vs-accent);
+  background: #f9fafb;
+}
+
+.vs-node-settings:focus-visible {
+  outline: none;
+  border-color: var(--vs-accent);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.vs-node-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vs-node-description {
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.vs-node-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vs-node-label-text {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #6b7280;
+}
+
+.vs-node-label input,
+.vs-node-label select,
+.vs-node-label textarea {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 12px;
+  color: #111827;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.vs-node-label input:focus,
+.vs-node-label select:focus,
+.vs-node-label textarea:focus {
+  border-color: var(--vs-accent);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.vs-node-textarea {
+  resize: none;
+  overflow: hidden;
+  line-height: 1.45;
+  min-height: 56px;
+}
+
+/* ─── Text node auto-resize (mirror technique) ───────────────────────────── */
+
+.vs-text-content {
+  position: relative;
+}
+
+/*
+  Hidden <pre> that mirrors the textarea text.
+  Its natural width determines the node width, enabling bidirectional resize
+  (grows AND shrinks) without reading scrollWidth which is unreliable.
+  Font metrics must match .vs-text-textarea exactly.
+*/
+.vs-text-mirror {
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  /* Match textarea metrics */
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 8px;
+  border: 1px solid transparent;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-width: 200px;
+  min-height: 80px;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* The textarea inside TextNode fills the mirror width */
+.vs-text-textarea {
+  width: 100% !important;
+  min-width: 200px;
+  min-height: 80px;
+  box-sizing: border-box;
+  display: block;
+}
+
+.vs-node-handle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--vs-accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.3);
+}
+
+.vs-variable-handle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #7c3aed;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+
+
+.vs-variable-handle:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+  background: #6d28d9;
+}
+
+.vs-node-handle.react-flow__handle-left {
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.vs-node-handle.react-flow__handle-right {
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+.vs-node-handle-label {
+  position: absolute;
+  /* Offset far enough left to clear the handle circle (14px) + gap */
+  left: 0;
+  transform: translate(calc(-100% - 16px), -50%);
+  max-width: 120px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 3;
+  /* Subtle shadow to distinguish from node background */
+  box-shadow: 0 1px 3px rgba(91, 33, 182, 0.10);
+}
+
+/* ─── Cycle / invalid-DAG state ──────────────────────────────────────── */
+
+@keyframes vs-cycle-pulse {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px #ef4444,
+      0 0 10px 2px rgba(239, 68, 68, 0.25);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 2px #ef4444,
+      0 0 18px 6px rgba(239, 68, 68, 0.45);
+  }
+}
+
+.vs-node-cycle {
+  border-color: #ef4444 !important;
+  background: #fff5f5;
+  animation: vs-cycle-pulse 1.8s ease-in-out infinite;
+}
+
+.vs-node-cycle:hover {
+  border-color: #dc2626 !important;
+  background: #fee2e2;
+}
+
+.vs-node-cycle.vs-node-selected {
+  border-color: #dc2626 !important;
+  box-shadow:
+    0 0 0 2px #dc2626,
+    0 0 18px 6px rgba(239, 68, 68, 0.45);
+  animation: none;
+}
+
+/* ─── Custom edge delete button ───────────────────────────────────────── */
+
+.vs-edge-delete-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.vs-edge-delete-btn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+/* Make the edge thicker / highlighted on hover so it's easier to click */
+.react-flow__edge:hover .react-flow__edge-path,
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke-width: 2.5;
+}
+
+/* Show the delete button on edge hover too (not just when selected) */
+.react-flow__edge:hover .vs-edge-delete-wrap {
+  opacity: 1 !important;
+}
